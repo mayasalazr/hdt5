@@ -42,7 +42,7 @@ def generador(env, num_procesos, cpu, ram, intervalo, tiempos):
 def simulacion(num_procesos, intervalo):
     random.seed(42)
     env = simpy.Environment()
-    cpu = simpy.Resource(env, capacity=1)
+    cpu = simpy.Resource(env, capacity=2)
     ram = simpy.Container(env, init=100, capacity=100)
     tiempos=[]
     env.process(generador(env, num_procesos, cpu, ram, intervalo, tiempos))
@@ -55,7 +55,7 @@ procesos =[25, 50, 100, 150, 200]
 resultados=[]
 
 for n in procesos:
-    prom, std = simulacion(n, 10)
+    prom, std = simulacion(n, 1)
 
     print("Procesos:", n)
     print("Promedio:", prom)
@@ -66,7 +66,7 @@ for n in procesos:
 plt.plot(procesos, resultados)
 plt.xlabel("Número de procesos")
 plt.ylabel("Tiempo promedio")
-plt.title("Intervalo = 10")
+plt.title("Intervalo de 1")
 plt.show()
 
 
